@@ -1,0 +1,81 @@
+Assuming unrestricted shared filesystem usage.
+
+SNAKEMAKE
+=========
+  Date: 2026-11-25 19:26:04
+  Workflow ID: 9bb59f81-c209-4aea-86f5-39976d247829
+  Platform: Linux-7.0.0-31-generic-x86_64-with-glibc2.39
+  Host: tamerlan-HP-ProBook-4-G1i-16-inch-Notebook-AI-PC
+  User: tamerlan
+  Snakemake version: 9.27.0
+  Python version: 3.11.16 (main, Sep  2 2026, 23:39:52) [GCC 15.3.0]
+  Command: /home/tamerlan/miniconda3/envs/cspc/bin/snakemake --cores 1
+  Snakefile: /home/tamerlan/CSPC/PW4/Snakefile
+  Base directory: /home/tamerlan/CSPC/PW4
+  Run directory: /home/tamerlan/CSPC/PW4
+  Working directory: /home/tamerlan/CSPC/PW4
+  Config file(s): []
+  Config MD5: 99914b932bd37a50b983c5e7c90ae93b
+
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job          count
+---------  -------
+fetch            1
+session_b        1
+session_a        1
+all              1
+total            4
+
+Select jobs to execute...
+Execute 1 jobs...
+[Wed Nov 25 19:26:04 2026]
+localrule session_b:
+    input: sessionB.py
+    output: results/B_agreement.csv
+    jobid: 3
+    reason: Missing output files: results/B_agreement.csv
+    resources: tmpdir=/tmp
+Select jobs to execute...
+[Wed Nov 25 19:26:08 2026]
+Finished jobid: 3 (Rule: session_b)
+1 of 4 steps (25%) done
+Execute 1 jobs...
+[Wed Nov 25 19:26:08 2026]
+localrule fetch:
+    input: fetch_concrete.py
+    output: data/concrete.csv
+    jobid: 2
+    reason: Missing output files: data/concrete.csv
+    resources: tmpdir=/tmp
+[Wed Nov 25 19:26:11 2026]
+Finished jobid: 2 (Rule: fetch)
+2 of 4 steps (50%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Wed Nov 25 19:26:11 2026]
+localrule session_a:
+    input: data/concrete.csv, sessionA.py
+    output: results/A_metrics.csv
+    jobid: 1
+    reason: Missing output files: results/A_metrics.csv; Input files updated by another job: data/concrete.csv
+    resources: tmpdir=/tmp
+[Wed Nov 25 19:26:17 2026]
+Finished jobid: 1 (Rule: session_a)
+3 of 4 steps (75%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Wed Nov 25 19:26:17 2026]
+localrule all:
+    input: results/A_metrics.csv, results/B_agreement.csv
+    jobid: 0
+    reason: Input files updated by another job: results/B_agreement.csv, results/A_metrics.csv
+    resources: tmpdir=/tmp
+[Wed Nov 25 19:26:17 2026]
+Finished jobid: 0 (Rule: all)
+4 of 4 steps (100%) done
+Complete log(s): /home/tamerlan/CSPC/PW4/.snakemake/log/2026-11-25T192604.056102.snakemake.log
+Elapsed time: 0:00:13.498589
