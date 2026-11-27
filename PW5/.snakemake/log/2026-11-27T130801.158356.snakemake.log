@@ -1,0 +1,68 @@
+Assuming unrestricted shared filesystem usage.
+
+SNAKEMAKE
+=========
+  Date: 2026-11-27 13:08:01
+  Workflow ID: 916ca009-fa58-4261-9a9f-7c9055d27175
+  Platform: Linux-7.0.0-31-generic-x86_64-with-glibc2.39
+  Host: tamerlan-HP-ProBook-4-G1i-16-inch-Notebook-AI-PC
+  User: tamerlan
+  Snakemake version: 9.27.0
+  Python version: 3.11.16 (main, Sep  2 2026, 23:39:52) [GCC 15.3.0]
+  Command: /home/tamerlan/miniconda3/envs/cspc/bin/snakemake --cores 1
+  Snakefile: /home/tamerlan/CSPC/PW5/Snakefile
+  Base directory: /home/tamerlan/CSPC/PW5
+  Run directory: /home/tamerlan/CSPC/PW5
+  Working directory: /home/tamerlan/CSPC/PW5
+  Config file(s): []
+  Config MD5: 99914b932bd37a50b983c5e7c90ae93b
+
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job        count
+-------  -------
+analyse        1
+report         1
+all            1
+total          3
+
+Select jobs to execute...
+Execute 1 jobs...
+[Fri Nov 27 13:08:01 2026]
+localrule analyse:
+    input: data/seismogram_A.csv, data/seismogram_B.csv, analyse.py
+    output: results/events.csv
+    jobid: 1
+    reason: Missing output files: results/events.csv
+    resources: tmpdir=/tmp
+[Fri Nov 27 13:08:02 2026]
+Finished jobid: 1 (Rule: analyse)
+1 of 3 steps (33%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Fri Nov 27 13:08:02 2026]
+localrule report:
+    input: results/events.csv, report.py
+    output: results/report.txt
+    jobid: 2
+    reason: Missing output files: results/report.txt; Input files updated by another job: results/events.csv
+    resources: tmpdir=/tmp
+[Fri Nov 27 13:08:03 2026]
+Finished jobid: 2 (Rule: report)
+2 of 3 steps (67%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Fri Nov 27 13:08:03 2026]
+localrule all:
+    input: results/events.csv, results/report.txt
+    jobid: 0
+    reason: Input files updated by another job: results/events.csv, results/report.txt
+    resources: tmpdir=/tmp
+[Fri Nov 27 13:08:03 2026]
+Finished jobid: 0 (Rule: all)
+3 of 3 steps (100%) done
+Complete log(s): /home/tamerlan/CSPC/PW5/.snakemake/log/2026-11-27T130801.158356.snakemake.log
+Elapsed time: 0:00:02.238232

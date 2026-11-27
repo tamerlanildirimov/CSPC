@@ -1,0 +1,8 @@
+Earthquake Summary Report
+=========================
+
+Record seismogram_A.csv: t_P = 108.42 s, t_S = 144.08 s, distance R = 306.13 km, origin time = 59.04 s, PGV = 1.51049 cm/s, magnitude M = 6.66.
+Record seismogram_B.csv: t_P = 84.25 s, t_S = 102.43 s, distance R = 156.07 km, origin time = 59.08 s, PGV = 0.57113 cm/s, magnitude M = 5.36.
+
+Closer earthquake: seismogram_B.csv (R = 156.07 km).
+Stronger earthquake: seismogram_A.csv (M = 6.66).
